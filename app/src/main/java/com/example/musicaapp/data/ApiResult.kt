@@ -1,6 +1,6 @@
 package com.example.musicaapp.data
 
-import com.example.poketrainer.data.remote.dto.ApiErrorResponse
+import com.example.musicaapp.data.remote.dto.ApiErrorResponse
 import com.google.gson.Gson
 import retrofit2.HttpException
 import java.io.IOException
@@ -19,15 +19,16 @@ suspend fun <T> safeApiCall(call: suspend () -> T): ApiResult<T> = try {
 } catch (e: HttpException) {
     val body = e.response()?.errorBody()?.string()
     val parsed = runCatching { Gson().fromJson(body, ApiErrorResponse::class.java) }.getOrNull()
-    val message = when (e.code()) {
-        401 -> parsed?.message ?: "Sesión expirada, inicia sesión de nuevo"
+    val fieldError = parsed?.errors?.values?.firstOrNull()?.firstOrNull()
+    val mensaje = when (e.code()) {
+        401 -> parsed?.mensaje ?: "Sesión expirada, inicia sesión de nuevo"
         403 -> "No tienes permiso para esta acción"
         404 -> "Recurso no encontrado"
-        422 -> parsed?.message ?: "Revisa los datos del formulario"
+        422 -> parsed?.mensaje ?: parsed?.message ?: fieldError ?: "Revisa los datos del formulario"
         429 -> "Demasiados intentos, espera un minuto"
         else -> "Error del servidor (" + e.code() + ")"
     }
-    ApiResult.Error(e.code(), message, parsed?.errors.orEmpty())
+    ApiResult.Error(e.code(), mensaje, parsed?.errors.orEmpty())
 } catch (e: IOException) {
     ApiResult.Error(null, "No se encontro el servidor, revisa tu conexión.")
 }

@@ -22,11 +22,10 @@ android {
 
     buildTypes {
         debug {
-            buildConfigField("String", "BASE_URL", "\"https://pokeapi.uttics.com/api/\"")
+            buildConfigField("String", "BASE_URL", "\"https://connected-enjoyable-matching.ngrok-free.dev/api/\"")
         }
         release {
-            // ▼▼▼ URL DEL SERVIDOR PUBLICADO ▼▼▼
-            buildConfigField("String", "BASE_URL", "\"https://pokeapi.uttics.com/api/\"")
+            buildConfigField("String", "BASE_URL", "\"https://connected-enjoyable-matching.ngrok-free.dev/api/\"")
             isMinifyEnabled = false
         }
     }
@@ -36,6 +35,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 

@@ -23,3 +23,16 @@ data class CancionRequest(
     val duracion: Int,
     val activo: Boolean? = null,
 )
+
+data class UpdateCantanteRequest(
+    val nombre_artistico: String? = null,
+    val fecha_nacimiento: String? = null,
+    val activo: Boolean? = null,
+)
+
+data class UpdateCancionRequest(
+    val nombre: String? = null,
+    val cantante_id: Int? = null,
+    val duracion: Int? = null,
+    val activo: Boolean? = null,
+)

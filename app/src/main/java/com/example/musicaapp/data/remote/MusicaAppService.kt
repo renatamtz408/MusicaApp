@@ -8,6 +8,8 @@ import com.example.musicaapp.data.remote.dto.CantanteResponse
 import com.example.musicaapp.data.remote.dto.LoginRequest
 import com.example.musicaapp.data.remote.dto.MessageResponse
 import com.example.musicaapp.data.remote.dto.RegisterRequest
+import com.example.musicaapp.data.remote.dto.UpdateCancionRequest
+import com.example.musicaapp.data.remote.dto.UpdateCantanteRequest
 import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.GET
@@ -40,7 +42,7 @@ interface MusicaAppService {
     @PUT("cantantes/{id}")
     suspend fun updateCantante(
         @Path("id") id: Int,
-        @Body request: CantanteRequest,
+        @Body request: UpdateCantanteRequest,
     ): CantanteResponse
 
     @DELETE("cantantes/{id}")
@@ -49,9 +51,6 @@ interface MusicaAppService {
     // Canciones
     @GET("canciones")
     suspend fun getCanciones(): List<CancionDto>
-
-    @GET("canciones/obtener-duracion/{direccion}")
-    suspend fun getCancionesPorDuracion(@Path("direccion") direccion: String): List<CancionDto>
 
     @GET("canciones/{id}")
     suspend fun getCancion(@Path("id") id: Int): CancionDto
@@ -62,7 +61,7 @@ interface MusicaAppService {
     @PUT("canciones/{id}")
     suspend fun updateCancion(
         @Path("id") id: Int,
-        @Body request: CancionRequest,
+        @Body request: UpdateCancionRequest,
     ): CancionResponse
 
     @DELETE("canciones/{id}")

@@ -1,27 +1,9 @@
 package com.example.musicaapp.data.remote.dto
 
-
-data class UserDto(
-    val id: Int = 0,
-    val nombre: String = "",
-    val email: String = "",
-)
-
-data class CantanteDto(
-    val id: Int = 0,
-    val nombre_artistico: String = "",
-    val fecha_nacimiento: String = "",
-    val activo: Boolean = true,
-    val canciones: List<CancionDto> = emptyList(),
-)
-
-data class CancionDto(
-    val id: Int = 0,
-    val nombre: String = "",
-    val cantante_id: Int = 0,
-    val duracion: Int = 0,
-    val activo: Boolean = true,
-    val cantante: CantanteDto? = null,
+data class ApiErrorResponse(
+    val mensaje: String? = null,
+    val message: String? = null,
+    val errors: Map<String, List<String>>? = null,
 )
 
 data class AuthResponse(
@@ -30,22 +12,52 @@ data class AuthResponse(
     val token: String? = null,
 )
 
+data class UserDto(
+    val id: Int = 0,
+    val nombre: String = "",
+    val email: String = "",
+)
+
 data class MessageResponse(
     val mensaje: String = "",
+    val message: String? = null,
 )
 
-data class CantanteResponse(
-    val mensaje: String = "",
-    val data: CantanteDto? = null,
+data class CategoriaDto(
+    val id: Int,
+    val nombre: String,
+    val descripcion: String? = null,
+    val created_at: String? = null,
+    val updated_at: String? = null,
 )
 
-data class CancionResponse(
-    val mensaje: String = "",
-    val data: CancionDto? = null,
+data class CategoriaListResponse(
+    val data: List<CategoriaDto>,
 )
 
-data class ApiErrorResponse(
+data class CategoriaSingleResponse(
     val mensaje: String? = null,
     val message: String? = null,
-    val errors: Map<String, List<String>>? = null,
+    val data: CategoriaDto,
+)
+
+data class PlatilloDto(
+    val id: Int,
+    val categoria_id: Int,
+    val nombre: String,
+    val descripcion: String? = null,
+    val precio: String,
+    val created_at: String? = null,
+    val updated_at: String? = null,
+    val categoria: CategoriaDto? = null,
+)
+
+data class PlatilloListResponse(
+    val data: List<PlatilloDto>,
+)
+
+data class PlatilloSingleResponse(
+    val mensaje: String? = null,
+    val message: String? = null,
+    val data: PlatilloDto,
 )

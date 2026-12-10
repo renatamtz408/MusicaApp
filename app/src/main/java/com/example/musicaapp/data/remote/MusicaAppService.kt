@@ -1,25 +1,27 @@
+package com.example.musicaapp.data.remote
+
 import com.example.musicaapp.data.remote.dto.AuthResponse
-import com.example.musicaapp.data.remote.dto.CancionDto
-import com.example.musicaapp.data.remote.dto.CancionRequest
-import com.example.musicaapp.data.remote.dto.CancionResponse
-import com.example.musicaapp.data.remote.dto.CantanteDto
-import com.example.musicaapp.data.remote.dto.CantanteRequest
-import com.example.musicaapp.data.remote.dto.CantanteResponse
+import com.example.musicaapp.data.remote.dto.CategoriaListResponse
+import com.example.musicaapp.data.remote.dto.CategoriaSingleResponse
+import com.example.musicaapp.data.remote.dto.CreateCategoriaRequest
+import com.example.musicaapp.data.remote.dto.CreatePlatilloRequest
 import com.example.musicaapp.data.remote.dto.LoginRequest
 import com.example.musicaapp.data.remote.dto.MessageResponse
+import com.example.musicaapp.data.remote.dto.PlatilloListResponse
+import com.example.musicaapp.data.remote.dto.PlatilloSingleResponse
 import com.example.musicaapp.data.remote.dto.RegisterRequest
-import com.example.musicaapp.data.remote.dto.UpdateCancionRequest
-import com.example.musicaapp.data.remote.dto.UpdateCantanteRequest
+import com.example.musicaapp.data.remote.dto.UpdateCategoriaRequest
+import com.example.musicaapp.data.remote.dto.UpdatePlatilloRequest
 import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.POST
 import retrofit2.http.PUT
 import retrofit2.http.Path
+import retrofit2.http.Query
 
 interface MusicaAppService {
 
-    // Auth
     @POST("register")
     suspend fun register(@Body request: RegisterRequest): AuthResponse
 
@@ -29,41 +31,43 @@ interface MusicaAppService {
     @POST("logout")
     suspend fun logout(): MessageResponse
 
-    // Cantantes
-    @GET("cantantes")
-    suspend fun getCantantes(): List<CantanteDto>
+    //CAT
+    @GET("categorias")
+    suspend fun getCategorias(): CategoriaListResponse
 
-    @GET("cantantes/{id}")
-    suspend fun getCantante(@Path("id") id: Int): CantanteDto
+    @GET("categorias/{id}")
+    suspend fun getCategoria(@Path("id") id: Int): CategoriaSingleResponse
 
-    @POST("cantantes")
-    suspend fun createCantante(@Body request: CantanteRequest): CantanteResponse
+    @POST("categorias")
+    suspend fun createCategoria(@Body request: CreateCategoriaRequest): CategoriaSingleResponse
 
-    @PUT("cantantes/{id}")
-    suspend fun updateCantante(
+    @PUT("categorias/{id}")
+    suspend fun updateCategoria(
         @Path("id") id: Int,
-        @Body request: UpdateCantanteRequest,
-    ): CantanteResponse
+        @Body request: UpdateCategoriaRequest,
+    ): CategoriaSingleResponse
 
-    @DELETE("cantantes/{id}")
-    suspend fun deleteCantante(@Path("id") id: Int): MessageResponse
+    @DELETE("categorias/{id}")
+    suspend fun deleteCategoria(@Path("id") id: Int): MessageResponse
 
-    // Canciones
-    @GET("canciones")
-    suspend fun getCanciones(): List<CancionDto>
+    // PLATILLOS
+    @GET("platillos")
+    suspend fun getPlatillos(
+        @Query("categoria_id") categoriaId: Int? = null,
+    ): PlatilloListResponse
 
-    @GET("canciones/{id}")
-    suspend fun getCancion(@Path("id") id: Int): CancionDto
+    @GET("platillos/{id}")
+    suspend fun getPlatillo(@Path("id") id: Int): PlatilloSingleResponse
 
-    @POST("canciones")
-    suspend fun createCancion(@Body request: CancionRequest): CancionResponse
+    @POST("platillos")
+    suspend fun createPlatillo(@Body request: CreatePlatilloRequest): PlatilloSingleResponse
 
-    @PUT("canciones/{id}")
-    suspend fun updateCancion(
+    @PUT("platillos/{id}")
+    suspend fun updatePlatillo(
         @Path("id") id: Int,
-        @Body request: UpdateCancionRequest,
-    ): CancionResponse
+        @Body request: UpdatePlatilloRequest,
+    ): PlatilloSingleResponse
 
-    @DELETE("canciones/{id}")
-    suspend fun deleteCancion(@Path("id") id: Int): MessageResponse
+    @DELETE("platillos/{id}")
+    suspend fun deletePlatillo(@Path("id") id: Int): MessageResponse
 }

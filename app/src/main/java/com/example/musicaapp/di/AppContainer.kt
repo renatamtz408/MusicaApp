@@ -1,8 +1,8 @@
 package com.example.musicaapp.di
 
-import MusicaAppService
 import android.content.Context
 import com.example.musicaapp.data.local.TokenManager
+import com.example.musicaapp.data.remote.MusicaAppService
 import com.example.musicaapp.data.remote.NetworkModule
 import com.example.musicaapp.data.repository.AuthRepository
 import com.example.musicaapp.data.repository.PlatilloRepository
@@ -13,6 +13,6 @@ class AppContainer(context: Context) {
     private val api: MusicaAppService = NetworkModule.createApi(tokenManager)
 
     val authRepository = AuthRepository(api, tokenManager)
-    val cantanteRepository = CategoriaRepository(api)
-    val cancionRepository = PlatilloRepository(api)
+    val categoriaRepository = CategoriaRepository(api)
+    val platilloRepository = PlatilloRepository(api)
 }

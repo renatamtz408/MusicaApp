@@ -1,6 +1,5 @@
 package com.example.musicaapp.data.remote
 
-import MusicaAppService
 import com.example.musicaapp.data.local.TokenManager
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor

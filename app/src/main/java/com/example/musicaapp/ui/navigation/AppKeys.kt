@@ -12,5 +12,4 @@ import kotlinx.serialization.Serializer
 @Serializable data object PlatillosListKey: NavKey
 
 @Serializable data object PlatilloFormKey: NavKey
-
-@Serializable data object CategoriaFormKey: NavKey
+@Serializable data class CategoriaFormKey(val id: Int? = null) : NavKey

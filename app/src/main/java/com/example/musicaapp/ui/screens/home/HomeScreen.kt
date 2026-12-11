@@ -2,9 +2,11 @@ package com.example.musicaapp.ui.screens.home
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
 @Composable
@@ -13,6 +15,7 @@ fun HomeScreen(
     onNavigateToCategorias: () -> Unit,
     onNavigateToPlatillos: () -> Unit
 ) {
+    val terracotta = Color(0xFFC85A32)
     Column(
         modifier = Modifier.fillMaxSize().padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -21,12 +24,12 @@ fun HomeScreen(
         Text(text = "Bienvenido", style = MaterialTheme.typography.headlineMedium)
         Spacer(modifier = Modifier.height(32.dp))
 
-        Button(onClick = onNavigateToCategorias, modifier = Modifier.fillMaxWidth()) {
+        Button(onClick = onNavigateToCategorias, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = terracotta),) {
             Text("Ver Categorías")
         }
         Spacer(modifier = Modifier.height(16.dp))
 
-        Button(onClick = onNavigateToPlatillos, modifier = Modifier.fillMaxWidth()) {
+        Button(onClick = onNavigateToPlatillos, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = terracotta),) {
             Text("Ver Platillos")
         }
         Spacer(modifier = Modifier.height(32.dp))

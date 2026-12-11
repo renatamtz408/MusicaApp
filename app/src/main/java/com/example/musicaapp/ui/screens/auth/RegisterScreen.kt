@@ -6,6 +6,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
@@ -17,6 +18,7 @@ fun RegisterScreen(
     viewModel: RegisterViewModel
 ) {
     val uiState by viewModel.uiState.collectAsState()
+    val terracotta = Color(0xFFC85A32)
 
     LaunchedEffect(uiState.isRegistered) {
         if (uiState.isRegistered) onRegistered()
@@ -68,6 +70,7 @@ fun RegisterScreen(
 
         Button(
             onClick = viewModel::register,
+            colors = ButtonDefaults.buttonColors(containerColor = terracotta),
             modifier = Modifier.fillMaxWidth().height(50.dp),
             enabled = !uiState.isLoading
         ) {
@@ -78,7 +81,7 @@ fun RegisterScreen(
         Spacer(modifier = Modifier.height(16.dp))
 
         TextButton(onClick = onBack, enabled = !uiState.isLoading) {
-            Text("¿Ya tienes cuenta? Inicia sesión")
+            Text("¿Ya tienes cuenta? Inicia sesión",color = terracotta)
         }
     }
 }

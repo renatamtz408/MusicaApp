@@ -20,6 +20,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -231,10 +232,15 @@ fun PlatilloFormScreen(
                                     Text("Selecciona una categoría")
                                 },
                                 trailingIcon = {
-                                    androidx.compose.material3.Icon(
-                                        imageVector = Icons.Default.ArrowDropDown,
-                                        contentDescription = "Seleccionar categoría",
-                                    )
+                                    IconButton(
+                                        onClick = { expanded = true },
+                                        enabled = !uiState.isSaving,
+                                    ) {
+                                        androidx.compose.material3.Icon(
+                                            imageVector = Icons.Default.ArrowDropDown,
+                                            contentDescription = "Seleccionar categoría",
+                                        )
+                                    }
                                 },
                                 isError = uiState.categoriaError != null,
                                 supportingText = {

@@ -17,6 +17,9 @@ import com.example.musicaapp.ui.screens.categoria.CategoriaFormViewModel
 import com.example.musicaapp.ui.screens.categoria.CategoriaListScreen
 import com.example.musicaapp.ui.screens.categoria.CategoriaListViewModel
 import com.example.musicaapp.ui.screens.home.HomeScreen
+import com.example.musicaapp.ui.screens.platillo.PlatilloListRoute
+import com.example.musicaapp.ui.screens.platillo.PlatilloListScreen
+import com.example.musicaapp.ui.screens.platillo.PlatilloListViewModel
 import com.example.musicaapp.ui.screens.splash.SplashScreen
 
 @Composable
@@ -113,6 +116,23 @@ fun AppNavGraph(container: AppContainer) {
                     viewModel = vm,
                     categoriaId = key.id,
                     onBack = { navigator.goBack() }
+                )
+            }
+
+            entry<PlatillosListKey> {
+                val vm: PlatilloListViewModel = viewModel(
+                    factory = object : ViewModelProvider.Factory {
+                        override fun <T : androidx.lifecycle.ViewModel> create(modelClass: Class<T>): T {
+                            @Suppress("UNCHECKED_CAST")
+                            return PlatilloListViewModel(container.platilloRepository) as T
+                        }
+                    }
+                )
+                PlatilloListRoute(
+                    viewModel = vm,
+                    onBack = { navigator.goBack() },
+                    onCreateClick = { },
+                    onEditClick = { },
                 )
             }
         }

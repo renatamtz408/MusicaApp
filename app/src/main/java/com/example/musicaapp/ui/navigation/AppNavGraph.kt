@@ -102,6 +102,7 @@ fun AppNavGraph(container: AppContainer) {
                 )
                 CategoriaListScreen(
                     viewModel = vm,
+                    onBack = { navigator.goBack() },
                     onNavigateToForm = { id -> navigator.navigate(CategoriaFormKey(id)) }
                 )
             }

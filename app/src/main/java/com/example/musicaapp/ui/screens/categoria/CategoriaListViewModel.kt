@@ -7,6 +7,7 @@ import com.example.musicaapp.data.remote.dto.CategoriaDto
 import com.example.musicaapp.data.repository.CategoriaRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
 
 data class CategoriaListUiState(
@@ -21,6 +22,14 @@ class CategoriaListViewModel(
 
     private val _uiState = MutableStateFlow(CategoriaListUiState())
     val uiState: StateFlow<CategoriaListUiState> = _uiState
+
+    init {
+        viewModelScope.launch {
+            repository.changes.collect {
+                loadCategorias()
+            }
+        }
+    }
 
     fun loadCategorias() {
         viewModelScope.launch {
@@ -46,9 +55,7 @@ class CategoriaListViewModel(
     fun deleteCategoria(id: Int) {
         viewModelScope.launch {
             when (repository.deleteCategoria(id)) {
-                is ApiResult.Success -> {
-                    loadCategorias()
-                }
+                is ApiResult.Success -> Unit
                 is ApiResult.Error -> {
                     _uiState.value = _uiState.value.copy(errorMessage = "No se pudo eliminar")
                 }

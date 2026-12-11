@@ -41,21 +41,26 @@ class PlatilloFormViewModel(
     val uiState: StateFlow<PlatilloFormUiState> = _uiState.asStateFlow()
 
     private var platilloId: Int? = null
+    private var hasLoadedForm = false
 
     fun loadForm(id: Int? = null, force: Boolean = false) {
-        if (platilloId == id && !force && _uiState.value.isLoading.not()) {
-            if (id == null || _uiState.value.isEditing) return
-        }
+        if (hasLoadedForm && platilloId == id && !force) return
 
+        val isNewForm = !hasLoadedForm || platilloId != id
         platilloId = id
+        hasLoadedForm = true
 
         viewModelScope.launch {
             _uiState.update {
-                it.copy(
-                    isLoading = true,
-                    isEditing = id != null,
-                    errorMessage = null,
-                )
+                if (isNewForm) {
+                    PlatilloFormUiState(isLoading = true, isEditing = id != null)
+                } else {
+                    it.copy(
+                        isLoading = true,
+                        isEditing = id != null,
+                        errorMessage = null,
+                    )
+                }
             }
 
             when (val result = categoriaRepository.getCategorias()) {

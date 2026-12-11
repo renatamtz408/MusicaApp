@@ -2,13 +2,12 @@ package com.example.musicaapp.ui.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.collectAsState
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.ui.NavDisplay
 import com.example.musicaapp.di.AppContainer
-import com.example.musicaapp.ui.screens.auth.LoginScreen
+import com.example.musicaapp.ui.screens.auth.LoginRoute
 import com.example.musicaapp.ui.screens.auth.LoginViewModel
 import com.example.musicaapp.ui.screens.auth.RegisterScreen
 import com.example.musicaapp.ui.screens.auth.RegisterViewModel
@@ -17,8 +16,9 @@ import com.example.musicaapp.ui.screens.categoria.CategoriaFormViewModel
 import com.example.musicaapp.ui.screens.categoria.CategoriaListScreen
 import com.example.musicaapp.ui.screens.categoria.CategoriaListViewModel
 import com.example.musicaapp.ui.screens.home.HomeScreen
+import com.example.musicaapp.ui.screens.platillo.PlatilloFormRoute
+import com.example.musicaapp.ui.screens.platillo.PlatilloFormViewModel
 import com.example.musicaapp.ui.screens.platillo.PlatilloListRoute
-import com.example.musicaapp.ui.screens.platillo.PlatilloListScreen
 import com.example.musicaapp.ui.screens.platillo.PlatilloListViewModel
 import com.example.musicaapp.ui.screens.splash.SplashScreen
 
@@ -54,12 +54,10 @@ fun AppNavGraph(container: AppContainer) {
                         }
                     }
                 )
-                LoginScreen(
-                    uiState = vm.uiState.collectAsState().value,
-                    onEmailChange = vm::onEmailChange,
-                    onPasswordChange = vm::onPasswordChange,
-                    onLoginClick = { vm.login() },
-                    onRegisterClick = { navigator.navigate(RegisterKey) }
+                LoginRoute(
+                    viewModel = vm,
+                    onLoginSuccess = { navigator.replaceAll(HomeKey) },
+                    onNavigateToRegister = { navigator.navigate(RegisterKey) },
                 )
             }
 
@@ -131,8 +129,19 @@ fun AppNavGraph(container: AppContainer) {
                 PlatilloListRoute(
                     viewModel = vm,
                     onBack = { navigator.goBack() },
-                    onCreateClick = { },
-                    onEditClick = { },
+                    onCreateClick = { navigator.navigate(PlatilloFormKey()) },
+                    onEditClick = { id -> navigator.navigate(PlatilloFormKey(id)) },
+                )
+            }
+
+            entry<PlatilloFormKey> { key ->
+                val vm: PlatilloFormViewModel = viewModel(
+                    factory = PlatilloFormViewModel.Factory
+                )
+                PlatilloFormRoute(
+                    viewModel = vm,
+                    platilloId = key.id,
+                    onBack = { navigator.goBack() },
                 )
             }
         }

@@ -2,7 +2,6 @@ package com.example.musicaapp.ui.navigation
 
 import androidx.navigation3.runtime.NavKey
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.Serializer
 
 @Serializable data object SplashKey: NavKey
 @Serializable data object LoginKey: NavKey
@@ -11,5 +10,5 @@ import kotlinx.serialization.Serializer
 @Serializable data object CategoriasListKey: NavKey
 @Serializable data object PlatillosListKey: NavKey
 
-@Serializable data object PlatilloFormKey: NavKey
+@Serializable data class PlatilloFormKey(val id: Int? = null) : NavKey
 @Serializable data class CategoriaFormKey(val id: Int? = null) : NavKey

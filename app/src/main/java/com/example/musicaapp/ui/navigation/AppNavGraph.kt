@@ -1,18 +1,20 @@
 package com.example.musicaapp.ui.navigation
 
-import android.window.SplashScreen
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.remember
+import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.entryProvider
-import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import com.example.musicaapp.di.AppContainer
-import com.example.musicaapp.ui.navigation.RegisterKey
+import com.example.musicaapp.ui.screens.auth.LoginScreen
+import com.example.musicaapp.ui.screens.auth.LoginViewModel
 import com.example.musicaapp.ui.screens.auth.RegisterScreen
 import com.example.musicaapp.ui.screens.auth.RegisterViewModel
+import com.example.musicaapp.ui.screens.categoria.CategoriaFormScreen
+import com.example.musicaapp.ui.screens.categoria.CategoriaFormViewModel
 import com.example.musicaapp.ui.screens.home.HomeScreen
-import androidx.lifecycle.ViewModelProvider
 import com.example.musicaapp.ui.screens.splash.SplashScreen
 
 @Composable
@@ -22,8 +24,8 @@ fun AppNavGraph(container: AppContainer) {
     NavDisplay(
         backStack = navigator.backStack,
         onBack = { navigator.goBack() },
-
         entryProvider = entryProvider {
+
             entry<SplashKey> {
                 SplashScreen(
                     tokenManager = container.tokenManager,
@@ -33,18 +35,33 @@ fun AppNavGraph(container: AppContainer) {
                     },
                     onNavigateToLogin = {
                         navigator.backStack.clear()
-                        navigator.navigate(RegisterKey)
+                        navigator.navigate(LoginKey)
                     }
                 )
             }
+
             entry<LoginKey> {
-                // LoginScreen()
+                val vm: LoginViewModel = viewModel(
+                    factory = object : ViewModelProvider.Factory {
+                        override fun <T : androidx.lifecycle.ViewModel> create(modelClass: Class<T>): T {
+                            @Suppress("UNCHECKED_CAST")
+                            return LoginViewModel(container.authRepository) as T
+                        }
+                    }
+                )
+                LoginScreen(
+                    uiState = vm.uiState.collectAsState().value,
+                    onEmailChange = vm::onEmailChange,
+                    onPasswordChange = vm::onPasswordChange,
+                    onLoginClick = { vm.login() },
+                    onRegisterClick = { navigator.navigate(RegisterKey) },
+                )
             }
 
             entry<RegisterKey> {
                 val vm: RegisterViewModel = viewModel(
                     factory = object : ViewModelProvider.Factory {
-                        override fun <T: androidx.lifecycle.ViewModel> create(modelClass: Class<T>): T {
+                        override fun <T : androidx.lifecycle.ViewModel> create(modelClass: Class<T>): T {
                             @Suppress("UNCHECKED_CAST")
                             return RegisterViewModel(container.authRepository) as T
                         }
@@ -52,37 +69,43 @@ fun AppNavGraph(container: AppContainer) {
                 )
                 RegisterScreen(
                     onBack = { navigator.goBack() },
-                    onRegistered = { navigator.replaceAll(HomeKey) },
+                    onRegistered = {
+                        navigator.backStack.clear()
+                        navigator.navigate(HomeKey)
+                    },
                     viewModel = vm
                 )
             }
 
             entry<HomeKey> {
                 HomeScreen(
-                    onLogout = { navigator.replaceAll(LoginKey) },
-                    onNavigateToPlatillos = {navigator.navigate(PlatillosListKey)},
-                    onNavigateToCategorias = { navigator.navigate(CategoriasListKey)}
+                    onLogout = {
+                        navigator.backStack.clear()
+                        navigator.navigate(LoginKey)
+                    },
+                    onNavigateToCategorias = { navigator.navigate(CategoriasListKey) },
+                    onNavigateToPlatillos = { navigator.navigate(PlatillosListKey) }
                 )
             }
 
-            entry<CategoriasListKey> {
-                // CategoriasListScreen(onCategoriaClick = { id -> navigator.navigate(CategoriaFormKey(id)) })
-            }
-
-            entry<CategoriaFormKey> { key ->
-                // CategoriaFormScreen(categoriaId = key.id)
-            }
-
-            entry<PlatillosListKey> {
-                // PlatillosListScreen(onPlatilloClick = { id -> navigator.navigate(PlatilloFormKey(id)) })
-            }
-
-            entry<PlatilloFormKey> { key ->
-                // PlatilloFormScreen(platilloId = key.id)
+           entry<CategoriasListKey> {
+//                val vm: CategoriaFormViewModel = viewModel(
+//                    factory = object : ViewModelProvider.Factory {
+//                        override fun <T : androidx.lifecycle.ViewModel> create(modelClass: Class<T>): T {
+//                            @Suppress("UNCHECKED_CAST")
+//                            return CategoriaFormViewModel(container.categoriaRepository) as T
+//                        }
+//                    }
+//                )
+//                CategoriaFormScreen(
+//                    uiState = vm.uiState.collectAsState().value,
+//                    onNombreChange = vm::onNombreChange,
+//                    onDescripcionChange = vm::onDescripcionChange,
+//                    onSaveClick = { vm.saveCategoria() },
+//                    onRetry = { vm.loadCategoria() },
+//                    onBack = { navigator.goBack() }
+//                )
             }
         }
-
-
-
     )
 }
